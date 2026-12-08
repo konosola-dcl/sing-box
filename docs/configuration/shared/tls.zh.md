@@ -101,7 +101,17 @@ icon: material/new-box
     "short_id": [
       "0123456789abcdef"
     ],
-    "max_time_difference": "1m"
+    "max_time_difference": "1m",
+    "limit_fallback_upload": {
+      "after_bytes": 0,
+      "bytes_per_sec": 0,
+      "burst_bytes_per_sec": 0
+    },
+    "limit_fallback_download": {
+      "after_bytes": 0,
+      "bytes_per_sec": 0,
+      "burst_bytes_per_sec": 0
+    }
   }
 }
 ```
@@ -791,3 +801,23 @@ ACME DNS01 验证字段。如果配置，将禁用其他验证方法。
 服务器和客户端之间的最大时间差。
 
 如果为空则禁用检查。
+
+#### limit_fallback_upload
+
+#### limit_fallback_download
+
+==仅服务器==
+
+对未通过 Reality 认证的连接限速，这些连接会被原样转发到握手服务器。
+`limit_fallback_upload` 限制客户端发出的流量，`limit_fallback_download` 限制握手服务器返回的流量。
+两者均按单条连接计算，通过认证的连接不受限制。
+
+不限速时，如果握手服务器在共享 CDN 上，任何人都可以发送其在该 CDN 上自有站点的 ClientHello，把服务器当作中转。
+
+| 字段                  | 说明                                                       |
+|-----------------------|------------------------------------------------------------|
+| `after_bytes`         | 转发多少字节后开始限速。                                   |
+| `bytes_per_sec`       | 限速，单位为字节每秒。`0` 表示不限速。                     |
+| `burst_bytes_per_sec` | 突发大小，单位为字节。小于 `bytes_per_sec` 时取 `bytes_per_sec`。 |
+
+与 Xray 的 `limitFallbackUpload`、`limitFallbackDownload` 相同。

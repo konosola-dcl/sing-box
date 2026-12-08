@@ -101,7 +101,17 @@ icon: material/new-box
     "short_id": [
       "0123456789abcdef"
     ],
-    "max_time_difference": "1m"
+    "max_time_difference": "1m",
+    "limit_fallback_upload": {
+      "after_bytes": 0,
+      "bytes_per_sec": 0,
+      "burst_bytes_per_sec": 0
+    },
+    "limit_fallback_download": {
+      "after_bytes": 0,
+      "bytes_per_sec": 0,
+      "burst_bytes_per_sec": 0
+    }
   }
 }
 ```
@@ -800,3 +810,26 @@ A hexadecimal string with zero to eight digits.
 The maximum time difference between the server and the client.
 
 Check disabled if empty.
+
+#### limit_fallback_upload
+
+#### limit_fallback_download
+
+==Server only==
+
+Rate limits for connections that fail Reality authentication, which are relayed
+to the handshake server as-is. `limit_fallback_upload` applies to the traffic
+the client sends, `limit_fallback_download` to the traffic the handshake server
+returns. Both apply per connection, and authenticated connections are never
+limited.
+
+Without a limit, a handshake server on a shared CDN lets anyone send a
+ClientHello for their own site on that CDN and use the server as a relay to it.
+
+| Field                 | Description                                                                 |
+|-----------------------|-----------------------------------------------------------------------------|
+| `after_bytes`         | Bytes relayed before the limit starts.                                      |
+| `bytes_per_sec`       | Rate limit in bytes per second. `0` disables the limit.                     |
+| `burst_bytes_per_sec` | Burst size in bytes. Values below `bytes_per_sec` use `bytes_per_sec`.      |
+
+Same as Xray's `limitFallbackUpload` and `limitFallbackDownload`.

@@ -8266,6 +8266,24 @@
       },
       "additionalProperties": false
     },
+    "InboundRealityLimitFallbackOptions": {
+      "type": "object",
+      "properties": {
+        "after_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes_per_sec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "burst_bytes_per_sec": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
     "InboundRealityOptions": {
       "type": "object",
       "properties": {
@@ -8293,6 +8311,12 @@
         },
         "max_time_difference": {
           "$ref": "#/$defs/Duration"
+        },
+        "limit_fallback_upload": {
+          "$ref": "#/$defs/InboundRealityLimitFallbackOptions"
+        },
+        "limit_fallback_download": {
+          "$ref": "#/$defs/InboundRealityLimitFallbackOptions"
         }
       },
       "additionalProperties": false

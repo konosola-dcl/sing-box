@@ -102,6 +102,8 @@ func NewRealityServer(ctx context.Context, logger log.ContextLogger, options opt
 	}
 	tlsConfig.PrivateKey = privateKey
 	tlsConfig.MaxTimeDiff = time.Duration(options.Reality.MaxTimeDifference)
+	tlsConfig.LimitFallbackUpload = realityLimitFallback(options.Reality.LimitFallbackUpload)
+	tlsConfig.LimitFallbackDownload = realityLimitFallback(options.Reality.LimitFallbackDownload)
 
 	tlsConfig.ShortIds = make(map[[8]byte]bool)
 	if len(options.Reality.ShortID) == 0 {
@@ -153,6 +155,19 @@ func NewRealityServer(ctx context.Context, logger log.ContextLogger, options opt
 		}
 	}
 	return config, nil
+}
+
+// realityLimitFallback converts limit_fallback_upload/download. A nil or
+// zero bytes_per_sec leaves the fallback unlimited.
+func realityLimitFallback(options *option.InboundRealityLimitFallbackOptions) utls.RealityLimitFallback {
+	if options == nil {
+		return utls.RealityLimitFallback{}
+	}
+	return utls.RealityLimitFallback{
+		AfterBytes:       options.AfterBytes,
+		BytesPerSec:      options.BytesPerSec,
+		BurstBytesPerSec: options.BurstBytesPerSec,
+	}
 }
 
 func (c *RealityServerConfig) ServerName() string {

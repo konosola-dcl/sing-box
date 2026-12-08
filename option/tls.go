@@ -209,16 +209,27 @@ func (c CurvePreference) DescribeSchema(builder schema.Builder) (*schema.Node, e
 }
 
 type InboundRealityOptions struct {
-	Enabled           bool                           `json:"enabled,omitempty"`
-	Handshake         InboundRealityHandshakeOptions `json:"handshake,omitempty"`
-	PrivateKey        string                         `json:"private_key,omitempty"`
-	ShortID           badoption.Listable[string]     `json:"short_id,omitempty"`
-	MaxTimeDifference badoption.Duration             `json:"max_time_difference,omitempty"`
+	Enabled               bool                                `json:"enabled,omitempty"`
+	Handshake             InboundRealityHandshakeOptions      `json:"handshake,omitempty"`
+	PrivateKey            string                              `json:"private_key,omitempty"`
+	ShortID               badoption.Listable[string]          `json:"short_id,omitempty"`
+	MaxTimeDifference     badoption.Duration                  `json:"max_time_difference,omitempty"`
+	LimitFallbackUpload   *InboundRealityLimitFallbackOptions `json:"limit_fallback_upload,omitempty"`
+	LimitFallbackDownload *InboundRealityLimitFallbackOptions `json:"limit_fallback_download,omitempty"`
 }
 
 type InboundRealityHandshakeOptions struct {
 	ServerOptions
 	DialerOptions
+}
+
+// InboundRealityLimitFallbackOptions rate-limits, per connection, the traffic
+// relayed to the handshake server for connections that fail Reality
+// authentication. It matches Xray's limitFallbackUpload/limitFallbackDownload.
+type InboundRealityLimitFallbackOptions struct {
+	AfterBytes       uint64 `json:"after_bytes,omitempty"`
+	BytesPerSec      uint64 `json:"bytes_per_sec,omitempty"`
+	BurstBytesPerSec uint64 `json:"burst_bytes_per_sec,omitempty"`
 }
 
 type InboundECHOptions struct {
